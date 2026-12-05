@@ -299,8 +299,6 @@ Página simples (HTML + CSS, sem dependências) que complementa o bot com:
 
 ## Demonstração
 
-## Demonstração
-
 ![Conversa de exemplo com o bot Rota Segura no WhatsApp](whatsapp-demo.png)
 
 ---
