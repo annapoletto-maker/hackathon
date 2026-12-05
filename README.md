@@ -36,11 +36,17 @@ Além do bot, o projeto tem um **site informativo** (`index.html`) para onde o b
 
 ---
 
+```
 ## Arquitetura
 
-```mermaid
+mermaid
 flowchart LR
-    U[👤 Usuário no WhatsApp] -->|mensagem| T[Twilio WhatsApp API]
-    T -->|webhook POST| B[Bot Flask no Render]
-    B -->|lê e grava relatos| D[(Supabase)]
-    B -->|consulta|
+    U["Usuário no WhatsApp"] -->|"mensagem"| T["Twilio WhatsApp API"]
+    T -->|"webhook POST"| B["Bot Flask no Render"]
+    B -->|"lê e grava relatos"| D[("Supabase")]
+    B -->|"consulta"| A["CEMADEN, Open-Meteo e INPE"]
+    B -->|"resposta + link"| T
+    T -->|"resposta"| U
+    B -.->|"encaminha para"| S["Site informativo"]
+    D --> M["Mapa React + Leaflet"]
+```
