@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Segura — Prevenção</title>
+<style>
+:root{
+  --azul:#0e4d8a;--azul2:#1976c9;--verde:#2e8b57;--amarelo:#c8870e;
+  --vermelho:#c0392b;--fundo:#f4f7fa;--card:#fff;--texto:#1c2733;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--fundo);color:var(--texto)}
+header{background:var(--azul);color:#fff;padding:14px 18px}
+header h1{font-size:1.2rem}
+header p{font-size:.8rem;opacity:.8;margin-top:2px}
+main{padding:16px;max-width:860px;margin:0 auto}
+.card{background:var(--card);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:16px;margin-bottom:14px}
+.card h2{font-size:1rem;color:var(--azul);margin-bottom:10px}
+.etapa{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f6;align-items:flex-start}
+.etapa:last-child{border:none}
+.ico{font-size:1.5rem;min-width:36px;text-align:center}
+.etapa h3{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.etapa p{font-size:.82rem;color:#445}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:.72rem;font-weight:700;color:#fff;margin-left:6px}
+.b-verde{background:var(--verde)}.b-amarelo{background:var(--amarelo)}.b-vermelho{background:var(--vermelho)}
+.barra-wrap{margin-top:6px}
+.barra-label{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:3px;color:#556}
+.barra{height:12px;border-radius:6px;background:#e3e9ef;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.formulario{display:flex;flex-direction:column;gap:10px}
+.formulario label{font-size:.85rem;font-weight:600;color:#334}
+.formulario select,.formulario textarea,.formulario input{padding:8px 10px;border:1px solid #cdd8e3;border-radius:7px;font-size:.88rem;width:100%}
+.formulario textarea{resize:vertical;min-height:70px}
+.btn{background:var(--azul2);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn-verde{background:var(--verde)}
+.alerta-caixa{padding:12px;border-radius:8px;font-size:.88rem;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.ac-verde{background:#e8f7ee;border:1px solid #a8d5ba}
+.ac-amarelo{background:#fdf5e0;border:1px solid #e5cc80}
+.ac-vermelho{background:#fdeaea;border:1px solid #f0b8b8}
+.contador{font-size:2rem;font-weight:800;color:var(--azul2)}
+.mini{font-size:.75rem;color:#778;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+#msg-report{font-size:.82rem;color:var(--verde);margin-top:6px;min-height:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡️ Rota Segura — Prevenção</h1>
+  <p>Antes da chuva. Antes do desastre.</p>
+</header>
+<main>
+
+<!-- INDICADORES -->
+<div class="grid2">
+  <div class="card" style="text-align:center">
+    <div class="contador" id="cnt-bueiros">12</div>
+    <div class="mini">bueiros com risco reportados</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="contador" id="cnt-casas">37</div>
+    <div class="mini">casas em área de risco mapeadas</div>
+  </div>
+</div>
+
+<!-- BARÔMETRO DE RISCO -->
+<div class="card">
+  <h2>⚠️ Barômetro de risco — próximos 7 dias</h2>
+  <div class="barra-wrap">
+    <div class="barra-label"><span>Nível do rio (cm)</span><span id="v-rio">78 cm</span></div>
+    <div class="barra"><i style="width:52%;background:var(--amarelo)"></i></div>
+  </div>
+  <div class="barra-wrap" style="margin-top:10px">
+    <div class="barra-label"><span>Chuva prevista (mm)</span><span id="v-chuva">62 mm</span></div>
+    <div class="barra"><i style="width:68%;background:var(--vermelho)"></i></div>
+  </div>
+  <div class="barra-wrap" style="margin-top:10px">
+    <div class="barra-label"><span>Cobertura vegetal (%)</span><span>34 %</span></div>
+    <div class="barra"><i style="width:34%;background:var(--azul2)"></i></div>
+  </div>
+  <p class="mini" style="margin-top:10px">Dados: Open-Meteo + CEMADEN (simulado para o protótipo).</p>
+</div>
+
+<!-- ALERTAS DE PREVENÇÃO -->
+<div class="card">
+  <h2>📋 O que fazer antes que a chuva chegue</h2>
+  <div class="alerta-caixa ac-vermelho">🚨 <div><b>Limpar bueiros na Rua das Flores e Av. Brasil.</b> São os que mais entopem no histórico. Tempo: 2 dias.</div></div>
+  <div class="alerta-caixa ac-amarelo">⚠️ <div><b>37 casas na beira do rio.</b> Defesa Civil deve visitar e avisar sobre o plano de fuga.</div></div>
+  <div class="alerta-caixa ac-verde">🌱 <div><b>Área descoberta no km 3 do rio.</b> Plantar mata ciliar reduz o pico de cheia em até 40 %.</div></div>
+  <div class="alerta-caixa ac-verde">🏠 <div><b>Piso drenante na praça central.</b> Absorve 70 % da chuva que caíria no bueiro.</div></div>
+</div>
+
+<!-- CADEIA DE CAUSAS -->
+<div class="card">
+  <h2>🔗 Por que a enchente acontece — a cadeia</h2>
+  <div class="etapa"><div class="ico">🌡️</div><div><h3>Gás na atmosfera <span class="badge b-vermelho">ODS 13</span></h3><p>Prédios e carros emitem. O ar esquenta. A chuva fica mais forte.</p></div></div>
+  <div class="etapa"><div class="ico">🏗️</div><div><h3>Asfalto cobre tudo</h3><p>Solo impermeável empurra cada gota direto para o bueiro e o rio.</p></div></div>
+  <div class="etapa"><div class="ico">🚿</div><div><h3>Bueiro entupido</h3><p>9 em 10 ruas alagam por entupimento. Folha, lixo, barro.</p></div></div>
+  <div class="etapa"><div class="ico">🌳</div><div><h3>Sem mata na beira do rio</h3><p>A mata segura até 40 % da água. Sem ela, o rio enche rápido.</p></div></div>
+  <div class="etapa"><div class="ico">🏠</div><div><h3>Casas onde a água passa</h3><p>Área de risco construída força o salvamento de cada família.</p></div></div>
+  <div class="etapa"><div class="ico">🌊</div><div><h3>ENCHENTE</h3><p>Resultado de cada elo acima. Quebrar qualquer um reduz o desastre.</p></div></div>
+</div>
+
+<!-- REPORTE -->
+<div class="card">
+  <h2>📍 Reportar risco na sua rua (antes da chuva)</h2>
+  <form class="formulario" onsubmit="enviar(event)">
+    <div>
+      <label>Tipo de risco</label>
+      <select id="tipo">
+        <option>Bueiro entupido</option>
+        <option>Rua que sempre alaga</option>
+        <option>Casa em área proibida</option>
+        <option>Rio subindo fora do normal</option>
+        <option>Área sem vegetação perto do rio</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div>
+      <label>Rua ou referência</label>
+      <input type="text" id="rua" placeholder="Ex: Rua das Palmeiras, perto da escola">
+    </div>
+    <div>
+      <label>Descreva em uma linha</label>
+      <textarea id="desc" placeholder="Ex: bueiro entupido faz dois meses, já alagou na última chuva"></textarea>
+    </div>
+    <button type="submit" class="btn btn-verde">📤 Enviar relato de prevenção</button>
+  </form>
+  <p id="msg-report"></p>
+</div>
+
+</main>
+<script>
+let total = 12;
+function enviar(e){
+  e.preventDefault();
+  const tipo = document.getElementById('tipo').value;
+  const rua  = document.getElementById('rua').value.trim() || 'rua não informada';
+  if(tipo === 'Bueiro entupido'){
+    total++;
+    document.getElementById('cnt-bueiros').textContent = total;
+  }
+  document.getElementById('msg-report').textContent =
+    '✅ Relato enviado! "' + tipo + '" em ' + rua + '. A prefeitura e a Defesa Civil serão notificadas (no app real, via API).';
+  document.getElementById('rua').value = '';
+  document.getElementById('desc').value = '';
+}
+</script>
+</body>
+</html>
