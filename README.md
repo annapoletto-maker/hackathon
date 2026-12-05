@@ -36,9 +36,11 @@ Além do bot, o projeto tem um **site informativo** (`index.html`) para onde o b
 
 ---
 
-## Site Informativo
+## Arquitetura
 
-Página simples (HTML + CSS, sem dependências) que complementa o bot com:
-
-- **Botão direto para o WhatsApp** do bot
-- **Barômetro de risco** da região: nível do rio, chuva
+```mermaid
+flowchart LR
+    U[👤 Usuário no WhatsApp] -->|mensagem| T[Twilio WhatsApp API]
+    T -->|webhook POST| B[Bot Flask no Render]
+    B -->|lê e grava relatos| D[(Supabase)]
+    B -->|consulta|
