@@ -22,6 +22,8 @@ Um bot no WhatsApp que:
 - Registra pedidos de água, comida e remédio
 - Envia alertas 48h antes da chuva forte
 
+Além do bot, o projeto tem um **site informativo** (`index.html`) para onde o bot encaminha o usuário com orientações mais completas.
+
 ---
 
 ## Três Momentos
@@ -34,44 +36,9 @@ Um bot no WhatsApp que:
 
 ---
 
-## ODS Relacionados
+## Site Informativo
 
-- 🌍 **ODS 13** — Ação contra a mudança do clima
-- 🏙️ **ODS 11** — Cidades sustentáveis
-- 🤝 **ODS 17** — Parcerias para os objetivos
-- ❤️ **ODS 3** — Saúde e bem-estar
-- 💧 **ODS 6** — Água limpa e saneamento
-- 🍽️ **ODS 2** — Fome zero
-- ⚖️ **ODS 10** — Redução das desigualdades
+Página simples (HTML + CSS, sem dependências) que complementa o bot com:
 
----
-
-## Stack
-
-| Parte | Tecnologia |
-|-------|------------|
-| Bot | Python + Flask + Twilio |
-| Dados abertos | CEMADEN, Open-Meteo, INPE |
-| Banco | Supabase |
-| Mapa | React + Leaflet |
-| Deploy | Render |
-
----
-
-## Como rodar
-
-```bash
-pip install flask twilio
-python main.py
-```
-
----
-
-## Arquivos
-
-```
-├── main.py
-├── requirements.txt
-├── index.html
-└── README.md
-```
+- **Botão direto para o WhatsApp** do bot
+- **Barômetro de risco** da região: nível do rio, chuva
