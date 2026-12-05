@@ -297,6 +297,12 @@ Página simples (HTML + CSS, sem dependências) que complementa o bot com:
 - [ ] Rota seca calculada a partir dos pontos alagados
 - [ ] Número oficial de WhatsApp Business (sair do sandbox)
 
+## Demonstração
+
+## Demonstração
+
+![Conversa de exemplo com o bot Rota Segura no WhatsApp](whatsapp-demo.png)
+
 ---
 
 ## Licença
